@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg-deep: #07070b;
+  --bg-navy: #0b0e18;
+  --crimson: #e50914;
+  --gold: #d8a648;
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  background-color: var(--bg-deep);
+  color: #f4f3f6;
+  overflow-x: hidden;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Subtle cinematic grain overlay */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.032;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.65) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+/* Custom slim scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07070b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(229, 9, 20, 0.65);
+}
+
+/* Hide scrollbar for horizontal Netflix shelves */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Cinematic hero portrait edge blending */
+.hero-portrait-mask {
+  -webkit-mask-image:
+    radial-gradient(ellipse 72% 78% at 52% 40%, #000 46%, rgba(0, 0, 0, 0.85) 62%, transparent 94%),
+    linear-gradient(to bottom, #000 68%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(ellipse 72% 78% at 52% 40%, #000 46%, rgba(0, 0, 0, 0.85) 62%, transparent 94%),
+    linear-gradient(to bottom, #000 68%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* Subtle section kicker line */
+.kicker-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #e50914;
+}
+
+.kicker-line::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1.5px;
+  background: linear-gradient(90deg, #e50914, rgba(229, 9, 20, 0.2));
+}
+
+.kicker-gold {
+  color: #d8a648;
+}
+
+.kicker-gold::before {
+  background: linear-gradient(90deg, #d8a648, rgba(216, 166, 72, 0.2));
+}
+
+/* Refined dark glass panel used sparingly */
+.cinema-panel {
+  background: linear-gradient(155deg, rgba(22, 24, 35, 0.86) 0%, rgba(11, 12, 18, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+}
+
+.gold-card {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(216, 166, 72, 0.14), transparent 62%),
+    linear-gradient(180deg, rgba(26, 22, 14, 0.9) 0%, rgba(13, 12, 10, 0.96) 100%);
+  border: 1px solid rgba(216, 166, 72, 0.28);
+  transition: border-color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.gold-card:hover {
+  border-color: rgba(242, 203, 124, 0.6);
+  box-shadow: 0 22px 50px -22px rgba(216, 166, 72, 0.35);
+}
+
+.display-title {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.03em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.shelf-scroll {
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+
+.shelf-card {
+  scroll-snap-align: start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
