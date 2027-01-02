@@ -28,7 +28,7 @@ export function FullStorySection() {
             THE FULL STORY
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-white/55">
-            Every verified academic milestone, internship, project, and credential from my resume — laid out cleanly for fast scanning.
+            Every verified academic milestone, internship, industrial training, project, and credential from my latest resume — laid out cleanly for fast scanning.
           </p>
         </div>
 
@@ -98,38 +98,43 @@ export function FullStorySection() {
                   </div>
                 </div>
 
-                {/* Internship */}
+                {/* Internships & Industrial Training */}
                 <div>
                   <h4 className="flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.2em] uppercase text-[#e50914] pb-2.5 border-b border-white/10 mb-5">
                     <Briefcase className="h-4 w-4" />
-                    Internship &amp; Training
+                    INTERNSHIPS &amp; INDUSTRIAL TRAINING
                   </h4>
-                  {INTERNSHIPS.map((intern) => (
-                    <div key={intern.role} className="rounded-xl border border-white/[0.08] bg-white/[0.025] p-4 sm:p-5">
-                      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-                        <h5 className="font-heading font-semibold text-sm sm:text-[15px] text-white">
-                          {intern.role}
-                        </h5>
-                        <span className="font-mono text-[11px] text-[#e50914] shrink-0">
-                          {intern.period}
-                        </span>
-                      </div>
-                      <p className="text-xs text-white/55 mt-0.5">{intern.organization}</p>
-                      <p className="text-xs sm:text-[13px] leading-relaxed text-white/72 mt-3">
-                        {intern.summary}
-                      </p>
-                      <div className="mt-3 flex flex-wrap gap-1.5">
-                        {intern.topics.map((t) => (
-                          <span
-                            key={t}
-                            className="rounded-md bg-white/[0.06] px-2 py-0.5 font-mono text-[10px] text-white/70"
-                          >
-                            {t}
+                  <div className="space-y-4">
+                    {INTERNSHIPS.map((intern) => (
+                      <div
+                        key={`${intern.role}-${intern.period}`}
+                        className="rounded-xl border border-white/[0.08] bg-white/[0.025] p-4 sm:p-5 transition hover:border-white/18"
+                      >
+                        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                          <h5 className="font-heading font-semibold text-sm sm:text-[15px] text-white">
+                            {intern.role}
+                          </h5>
+                          <span className="font-mono text-[11px] text-[#e50914] shrink-0">
+                            {intern.period}
                           </span>
-                        ))}
+                        </div>
+                        <p className="text-xs text-white/55 mt-0.5">{intern.organization}</p>
+                        <p className="text-xs sm:text-[13px] leading-relaxed text-white/72 mt-3">
+                          {intern.summary}
+                        </p>
+                        <div className="mt-3 flex flex-wrap gap-1.5">
+                          {intern.topics.map((t) => (
+                            <span
+                              key={t}
+                              className="rounded-md bg-white/[0.06] px-2 py-0.5 font-mono text-[10px] text-white/70"
+                            >
+                              {t}
+                            </span>
+                          ))}
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
 
                 {/* Projects */}
@@ -217,13 +222,17 @@ export function FullStorySection() {
                 {/* Certifications */}
                 <div>
                   <h4 className="font-mono text-xs font-semibold tracking-[0.2em] uppercase text-[#e50914] pb-2.5 border-b border-white/10 mb-4">
-                    Certifications
+                    Certifications ({CERTIFICATIONS.length})
                   </h4>
                   <ul className="space-y-2 text-xs text-white/65">
                     {CERTIFICATIONS.map((c) => (
                       <li key={c.id}>
                         <span className="text-white/90">{c.title}</span>
-                        <span className="text-white/40"> — {c.issuer} ({c.year})</span>
+                        <span className="text-white/40">
+                          {' '}
+                          — {c.issuer}
+                          {c.year !== 'Date not specified' ? ` (${c.year})` : ''}
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -238,7 +247,7 @@ export function FullStorySection() {
               Every episode, on one page.
             </h4>
             <p className="mt-2 text-xs leading-relaxed text-white/55">
-              Education, internship training, projects, skills, and certifications — open in a new tab or save the original PDF.
+              Education, 3 internships &amp; industrial trainings, projects, skills, and 12 certifications — open in a new tab or save the latest PDF.
             </p>
 
             <div className="mt-5 flex flex-col gap-2.5">

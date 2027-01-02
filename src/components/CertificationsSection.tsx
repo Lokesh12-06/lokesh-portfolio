@@ -1,6 +1,13 @@
 import { useRef } from 'react';
 import { motion } from 'framer-motion';
-import { BadgeCheck, ChevronLeft, ChevronRight, FileText } from 'lucide-react';
+import {
+  BadgeCheck,
+  ChevronLeft,
+  ChevronRight,
+  Download,
+  ExternalLink,
+  FileText,
+} from 'lucide-react';
 import { CERTIFICATIONS, PROFILE } from '../data/portfolio';
 
 export function CertificationsSection() {
@@ -24,7 +31,7 @@ export function CertificationsSection() {
               Certified · <span className="text-white/55">{CERTIFICATIONS.length} credentials</span>
             </h2>
             <p className="mt-1 text-xs text-white/45">
-              Verified directly from my resume. No fabricated credential URLs are displayed.
+              Synchronized with my latest resume. No fabricated dates, IDs, or credential URLs are displayed.
             </p>
           </div>
           <div className="flex items-center gap-2 shrink-0">
@@ -71,9 +78,9 @@ export function CertificationsSection() {
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ delay: idx * 0.05, duration: 0.42 }}
+              transition={{ delay: Math.min(idx, 5) * 0.04, duration: 0.42 }}
               whileHover={{ y: -4 }}
-              className="shelf-card group relative shrink-0 w-[265px] sm:w-[295px] rounded-xl border border-white/10 bg-gradient-to-br from-[#14151e] to-[#0b0c12] p-5 flex flex-col justify-between min-h-[185px] overflow-hidden"
+              className="shelf-card group relative shrink-0 w-[275px] sm:w-[305px] rounded-xl border border-white/10 bg-gradient-to-br from-[#14151e] to-[#0b0c12] p-5 flex flex-col justify-between min-h-[205px] overflow-hidden"
             >
               <div
                 className="absolute top-0 left-0 right-0 h-[2px] opacity-80"
@@ -82,14 +89,14 @@ export function CertificationsSection() {
                 }}
               />
               <div>
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex items-start justify-between gap-2">
                   <span
-                    className="font-mono text-[10px] tracking-[0.2em] uppercase font-semibold"
+                    className="font-mono text-[9.5px] leading-snug tracking-[0.16em] uppercase font-semibold"
                     style={{ color: cert.accent }}
                   >
                     {cert.issuer}
                   </span>
-                  <BadgeCheck className="h-4 w-4 text-white/35 group-hover:text-white/70 transition" />
+                  <BadgeCheck className="h-4 w-4 shrink-0 text-white/35 group-hover:text-white/70 transition" />
                 </div>
                 <h3 className="mt-3 font-heading font-semibold text-[15px] leading-snug text-white">
                   {cert.title}
@@ -97,11 +104,45 @@ export function CertificationsSection() {
               </div>
 
               <div className="mt-5 pt-3 border-t border-white/[0.07]">
-                <div className="flex items-center justify-between font-mono text-[10px]">
-                  <span className="text-white/55">{cert.category}</span>
-                  <span className="text-white/80">{cert.year}</span>
+                <div className="flex items-center justify-between gap-2 font-mono text-[10px]">
+                  <span className="text-white/55 truncate">{cert.category}</span>
+                  <span
+                    className={
+                      cert.year === 'Date not specified'
+                        ? 'text-white/40 shrink-0'
+                        : 'text-amber-300 shrink-0'
+                    }
+                  >
+                    {cert.year}
+                  </span>
                 </div>
                 <p className="mt-1.5 text-[11px] text-white/42">{cert.note}</p>
+
+                {(cert.credentialUrl || cert.certificateFile) && (
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {cert.credentialUrl && (
+                      <a
+                        href={cert.credentialUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-white/[0.05] px-2.5 py-1.5 font-mono text-[10px] text-white/85 transition hover:border-white/40 hover:bg-white/10"
+                      >
+                        <ExternalLink className="h-3 w-3" />
+                        View Credential
+                      </a>
+                    )}
+                    {cert.certificateFile && (
+                      <a
+                        href={cert.certificateFile}
+                        download
+                        className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-white/[0.05] px-2.5 py-1.5 font-mono text-[10px] text-white/85 transition hover:border-white/40 hover:bg-white/10"
+                      >
+                        <Download className="h-3 w-3" />
+                        Download Certificate
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
             </motion.article>
           ))}
